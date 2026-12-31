@@ -501,28 +501,16 @@
             background: #071527
         }
 
-        body[data-theme="taiwan"] .hero-bg {
-            filter: saturate(1.07)
-        }
-
         body[data-theme="classic"] {
             --gold: #e0c6a0;
             --muted: #bbb3aa;
             background: #100e10
         }
 
-        body[data-theme="classic"] .hero-bg {
-            filter: grayscale(.42) sepia(.15)
-        }
-
         body[data-theme="vibrant"] {
             --gold: #ff8fc3;
             --muted: #c7b9e7;
             background: #150d30
-        }
-
-        body[data-theme="vibrant"] .hero-bg {
-            filter: hue-rotate(35deg) saturate(1.5)
         }
 
         body[data-theme="vibrant"] .btn {
@@ -1205,6 +1193,252 @@
                 margin-top: 20px;
             }
         }
+
+        /* Modern multi-tone themes: colors belong to UI, never photos or videos. */
+        body[data-theme="taiwan"] {
+            --gold: #ffd28a;
+            --muted: #d9e9f5;
+            --ui-base: #163e5d;
+            --ui-mid: #287c8e;
+            --ui-glow: #e6b96c;
+            --ui-card: #245774;
+            --ui-card2: #206477;
+            --ui-edge: #7db7c3;
+            --ui-foot: #19415d;
+        }
+
+        body[data-theme="classic"] {
+            --gold: #ffe0ac;
+            --muted: #f1dce5;
+            --ui-base: #654a69;
+            --ui-mid: #a66d86;
+            --ui-glow: #e6b89a;
+            --ui-card: #79556e;
+            --ui-card2: #956b7c;
+            --ui-edge: #d9a6b7;
+            --ui-foot: #654963;
+        }
+
+        body[data-theme="vibrant"] {
+            --gold: #ffe17c;
+            --muted: #e4e6ff;
+            --ui-base: #4655a4;
+            --ui-mid: #7a63bc;
+            --ui-glow: #ffad8b;
+            --ui-card: #5c6fc1;
+            --ui-card2: #866cbb;
+            --ui-edge: #b9b1f0;
+            --ui-foot: #47529a;
+        }
+
+        body[data-theme] {
+            background: var(--ui-base);
+            background-image: radial-gradient(ellipse at 12% 30%, color-mix(in srgb, var(--ui-mid) 62%, transparent), transparent 57%),
+                radial-gradient(ellipse at 95% 78%, color-mix(in srgb, var(--ui-glow) 20%, transparent), transparent 52%);
+        }
+
+        body[data-theme] header {
+            background: linear-gradient(100deg, color-mix(in srgb, var(--ui-base) 94%, #000), color-mix(in srgb, var(--ui-mid) 80%, #000));
+            border-bottom: 1px solid color-mix(in srgb, var(--ui-edge) 45%, transparent);
+            box-shadow: 0 7px 28px #0002;
+        }
+
+        body[data-theme] .section {
+            background: radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--ui-glow) 19%, transparent), transparent 42%),
+                linear-gradient(135deg, var(--ui-base), var(--ui-mid));
+        }
+
+        body[data-theme] #gallery {
+            background: radial-gradient(ellipse at 5% 10%, color-mix(in srgb, var(--ui-glow) 20%, transparent), transparent 48%),
+                linear-gradient(150deg, var(--ui-mid), var(--ui-base)) !important;
+        }
+
+        body[data-theme] .info {
+            background: linear-gradient(140deg, color-mix(in srgb, var(--ui-card) 85%, white), var(--ui-card2));
+            border: 1px solid color-mix(in srgb, var(--ui-edge) 65%, transparent);
+            box-shadow: 0 15px 35px #0002, inset 0 1px #ffffff30;
+            border-radius: 20px;
+        }
+
+        body[data-theme] .year:not(.active),
+        body[data-theme] .video-choice {
+            background: linear-gradient(125deg, var(--ui-card), var(--ui-card2));
+            border-color: var(--ui-edge);
+            color: #fff;
+        }
+
+        body[data-theme] .year.active,
+        body[data-theme] .btn:not(.secondary) {
+            background: linear-gradient(110deg, var(--gold), color-mix(in srgb, var(--gold) 60%, white));
+            box-shadow: 0 7px 22px #0002;
+        }
+
+        body[data-theme] .feature,
+        body[data-theme] .tile {
+            border-radius: 18px;
+            box-shadow: 0 16px 40px #0003;
+            border: 1px solid #ffffff25;
+        }
+
+        body[data-theme] .footer {
+            background: linear-gradient(115deg, var(--ui-foot), var(--ui-mid));
+            border-top: 1px solid var(--ui-edge);
+        }
+
+        body[data-theme] .hero h1 em {
+            color: var(--gold)
+        }
+
+        /* Preserve original image colors across all themes. */
+        body[data-theme] .hero-bg,
+        body[data-theme] .feature img,
+        body[data-theme] .tile img,
+        body[data-theme] .modal img,
+        body[data-theme] video {
+            filter: none !important;
+            mix-blend-mode: normal !important
+        }
+
+        @media(max-width:700px) {
+            body[data-theme] header {
+                background: linear-gradient(110deg, var(--ui-base), var(--ui-mid))
+            }
+        }
+
+        /* Themes change interface colors only. Never recolor the portrait. */
+        .hero-bg {
+            filter: none;
+        }
+
+        /* Keep the heading entirely in the lower-left portion of the hero,
+           regardless of the selected theme. The portrait stays visible above. */
+        @media (min-width:801px) {
+            .hero-content {
+                width: min(460px, 48vw);
+                max-width: 460px;
+                padding: 0 0 5vh 5.5vw;
+                margin: 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(42px, 4.2vw, 64px);
+                line-height: 1.02;
+                letter-spacing: -.045em;
+                margin: 10px 0 12px;
+            }
+
+            .hero p {
+                font-size: clamp(14px, 1.15vw, 17px);
+                max-width: 360px;
+            }
+
+            .hero .actions {
+                margin-top: 16px;
+            }
+
+            .hero .actions .btn {
+                padding: 12px 19px;
+            }
+        }
+
+        /* Subtle decorative accents, limited to content sections (not portraits). */
+        .section {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .section> :not(.ambient-decor) {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ambient-decor {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ambient-decor .motif {
+            position: absolute;
+            display: block;
+            line-height: 1;
+            opacity: .16;
+            color: var(--gold);
+            text-shadow: 0 5px 25px #ffffff22;
+            animation: ambientFloat 13s ease-in-out infinite alternate;
+        }
+
+        .ambient-decor .motif:nth-child(1) {
+            top: 8%;
+            right: 8%;
+            font-size: 46px;
+            transform: rotate(-16deg);
+        }
+
+        .ambient-decor .motif:nth-child(2) {
+            top: 32%;
+            left: 3%;
+            font-size: 27px;
+            animation-delay: -5s;
+        }
+
+        .ambient-decor .motif:nth-child(3) {
+            bottom: 15%;
+            right: 5%;
+            font-size: 33px;
+            animation-delay: -8s;
+        }
+
+        .ambient-decor .motif:nth-child(4) {
+            bottom: 5%;
+            left: 32%;
+            font-size: 20px;
+            animation-delay: -3s;
+        }
+
+        .ambient-decor .motif:nth-child(5) {
+            top: 58%;
+            right: 25%;
+            font-size: 18px;
+            animation-delay: -11s;
+        }
+
+        body[data-theme="classic"] .ambient-decor .motif {
+            color: #ffdfcb;
+            opacity: .19;
+        }
+
+        body[data-theme="vibrant"] .ambient-decor .motif {
+            color: #ffe4a7;
+            opacity: .2;
+        }
+
+        @keyframes ambientFloat {
+            from {
+                translate: 0 0;
+                rotate: -5deg;
+            }
+
+            to {
+                translate: 12px -17px;
+                rotate: 7deg;
+            }
+        }
+
+        @media(max-width:700px) {
+            .ambient-decor .motif {
+                opacity: .1;
+                font-size: 24px !important;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .ambient-decor .motif {
+                animation: none;
+            }
+        }
     </style>
 </head>
 
@@ -1235,6 +1469,8 @@
         <div class="scroll">SCROLL TO EXPLORE ↓</div>
     </section>
     <section class="section" id="journey">
+        <div class="ambient-decor" aria-hidden="true"><span class="motif">♡</span><span class="motif">✧</span><span
+                class="motif">❧</span><span class="motif">♡</span><span class="motif">✦</span></div>
         <div class="kicker">01 / THE JOURNEY</div>
         <h2 id="journey-title">Hành trình kỷ niệm</h2>
         <p class="lead" id="journey-desc">Mỗi năm là một chương riêng. Chọn năm để khám phá những hình ảnh và thước phim
@@ -1243,6 +1479,8 @@
         <div class="media-layout" id="year-content"></div>
     </section>
     <section class="section" id="gallery" style="background:#0b1321">
+        <div class="ambient-decor" aria-hidden="true"><span class="motif">♡</span><span class="motif">✧</span><span
+                class="motif">❧</span><span class="motif">♡</span><span class="motif">✦</span></div>
         <div class="kicker">02 / PHOTO STORIES</div>
         <h2 id="gallery-title">Khoảnh khắc đáng nhớ</h2>
         <p class="lead" id="gallery-desc">Những hình ảnh được lưu giữ từ Cloudinary.</p>
