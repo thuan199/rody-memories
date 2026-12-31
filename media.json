@@ -1,0 +1,20 @@
+{
+  "years": {
+    "2025": {
+      "images": [],
+      "videos": [],
+      "youtube": [
+        "cZIF0JP_kL8"
+      ]
+    },
+    "2026": {
+      "images": [
+        "https://res.cloudinary.com/ojnimltb/image/upload/v1798679912/1798629249873_5583381567386850881_5583381567386850881_c89151c935d5d7da322ae38819c97591.jpg"
+      ],
+      "videos": [
+        "https://res.cloudinary.com/ojnimltb/video/upload/v1798680009/1798622365937_5583381567386850881_5583381567386850881.mp4"
+      ],
+      "youtube": []
+    }
+  }
+}

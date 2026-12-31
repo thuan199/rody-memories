@@ -1,0 +1,6 @@
+{
+  "years": {
+    "2025": {"images": [], "videos": [], "youtube": ["cZIF0JP_kL8"]},
+    "2026": {"images": ["CLOUDINARY_IMAGE_URL"], "videos": ["CLOUDINARY_VIDEO_URL"], "youtube": []}
+  }
+}

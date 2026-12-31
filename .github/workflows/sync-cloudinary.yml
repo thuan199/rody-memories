@@ -1,0 +1,37 @@
+name: Sync Cloudinary media
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: sync-cloudinary
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch Cloudinary assets
+        env:
+          CLOUDINARY_CLOUD_NAME: ojnimltb
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+        run: python scripts/sync_cloudinary.py
+      - name: Commit updated media manifest
+        run: |
+          if git diff --quiet -- media.json; then
+            echo 'No media changes'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add media.json
+          git commit -m 'chore: sync Cloudinary media'
+          git push
