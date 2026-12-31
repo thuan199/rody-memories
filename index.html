@@ -1341,6 +1341,38 @@
             }
         }
 
+        /* Keep the title at the SAME vertical position in all 4 languages.
+           Translated descriptions/buttons may wrap differently; they must not
+           push the title upward into Rody's face. */
+        @media (min-width: 801px) {
+            .hero-content {
+                height: 370px;
+                min-height: 370px;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 0 0 0 5.5vw;
+                align-self: end;
+                margin-bottom: 5vh;
+            }
+
+            .hero h1 {
+                flex: 0 0 auto;
+                margin: 0 0 12px;
+            }
+
+            .hero p {
+                flex: 0 0 auto;
+                margin: 0;
+                line-height: 1.5;
+            }
+
+            .hero .actions {
+                flex: 0 0 auto;
+                margin-top: 16px;
+            }
+        }
+
         /* Subtle decorative accents, limited to content sections (not portraits). */
         .section {
             position: relative;
@@ -1439,6 +1471,221 @@
                 animation: none;
             }
         }
+
+        /* 2026 bright editorial themes and language-safe portrait spacing */
+        /* 2026 bright editorial themes and language-safe portrait spacing */
+        body[data-theme="taiwan"] {
+            --ui-base: #327b98;
+            --ui-mid: #62b9b9;
+            --ui-glow: #ffe1a4;
+            --ui-card: #397f9b;
+            --ui-card2: #58a6ad;
+            --ui-edge: #c3e9e6;
+            --ui-foot: #327b98;
+            --muted: #f1f9ff;
+            --gold: #ffe0a0;
+        }
+
+        body[data-theme="classic"] {
+            --ui-base: #956b91;
+            --ui-mid: #d69ba9;
+            --ui-glow: #ffe0bd;
+            --ui-card: #a47b9c;
+            --ui-card2: #c995ab;
+            --ui-edge: #f6d5dc;
+            --ui-foot: #956b91;
+            --muted: #fff2f6;
+            --gold: #ffe6b8;
+        }
+
+        body[data-theme="vibrant"] {
+            --ui-base: #617fc7;
+            --ui-mid: #a087d4;
+            --ui-glow: #ffcf9d;
+            --ui-card: #6c8acb;
+            --ui-card2: #a58bd2;
+            --ui-edge: #dcd7ff;
+            --ui-foot: #617fc7;
+            --muted: #f3f2ff;
+            --gold: #ffdd9a;
+        }
+
+        body[data-theme] {
+            background-color: var(--ui-base);
+        }
+
+        body[data-theme] .section {
+            background: radial-gradient(ellipse at 12% 14%, #ffffff28, transparent 46%),
+                radial-gradient(ellipse at 90% 65%, color-mix(in srgb, var(--ui-glow) 35%, transparent), transparent 52%),
+                linear-gradient(128deg, var(--ui-base), var(--ui-mid));
+        }
+
+        body[data-theme] #gallery {
+            background: radial-gradient(ellipse at 80% 10%, #ffffff28, transparent 44%),
+                radial-gradient(ellipse at 15% 80%, color-mix(in srgb, var(--ui-glow) 32%, transparent), transparent 54%),
+                linear-gradient(140deg, var(--ui-mid), var(--ui-base)) !important;
+        }
+
+        body[data-theme] .info {
+            background: linear-gradient(135deg, #ffffff35, var(--ui-card2));
+            border-color: #ffffff70;
+            box-shadow: 0 18px 38px #25304822, inset 0 1px #ffffff80;
+        }
+
+        body[data-theme] .year:not(.active),
+        body[data-theme] .video-choice {
+            background: linear-gradient(130deg, #ffffff30, var(--ui-card));
+            border-color: #ffffff7a;
+        }
+
+        body[data-theme] .hero-bg,
+        body[data-theme] .feature img,
+        body[data-theme] .tile img,
+        body[data-theme] .modal img,
+        body[data-theme] video {
+            filter: none !important;
+            mix-blend-mode: normal !important;
+        }
+
+        /* Keep title anchored to a fixed low position: text wrapping cannot move it. */
+        @media(min-width:801px) {
+            .hero-content {
+                height: auto !important;
+                min-height: 0 !important;
+                display: block !important;
+                position: relative;
+                width: min(460px, 45vw);
+                padding: 0 0 0 5.5vw !important;
+                margin-bottom: 3vh !important;
+            }
+
+            .hero h1 {
+                font-size: clamp(40px, 4vw, 60px);
+                line-height: 1;
+                letter-spacing: -.045em;
+                margin: 0 0 10px;
+            }
+
+            .hero p {
+                font-size: clamp(13px, 1.05vw, 16px);
+                line-height: 1.4;
+                max-width: 360px;
+            }
+
+            .hero .actions {
+                margin-top: 12px;
+            }
+
+            html:lang(vi) .hero h1,
+            html:lang(en) .hero h1 {
+                font-size: clamp(35px, 3.5vw, 52px);
+            }
+
+            html:lang(vi) .hero-content,
+            html:lang(en) .hero-content {
+                margin-bottom: 2vh !important;
+            }
+        }
+
+        /* Decorative details live only in content sections, never over Rody's portrait. */
+        .ambient-decor .motif {
+            opacity: .24;
+            filter: drop-shadow(0 3px 9px #ffffff35);
+            animation-duration: 17s;
+        }
+
+        .ambient-decor .motif:nth-child(6n+1) {
+            color: #ffe8b4;
+        }
+
+        .ambient-decor .motif:nth-child(6n+2) {
+            color: #ffceda;
+        }
+
+        .ambient-decor .motif:nth-child(6n+3) {
+            color: #d5f2e0;
+        }
+
+        .ambient-decor .motif:nth-child(6n+4) {
+            color: #ffffff;
+        }
+
+        .ambient-decor .motif:nth-child(6) {
+            top: 14%;
+            left: 20%;
+            font-size: 23px;
+            animation-delay: -7s;
+        }
+
+        .ambient-decor .motif:nth-child(7) {
+            top: 24%;
+            right: 28%;
+            font-size: 38px;
+            animation-delay: -10s;
+        }
+
+        .ambient-decor .motif:nth-child(8) {
+            top: 48%;
+            left: 12%;
+            font-size: 29px;
+            animation-delay: -2s;
+        }
+
+        .ambient-decor .motif:nth-child(9) {
+            top: 66%;
+            right: 13%;
+            font-size: 22px;
+            animation-delay: -13s;
+        }
+
+        .ambient-decor .motif:nth-child(10) {
+            bottom: 8%;
+            left: 8%;
+            font-size: 40px;
+            animation-delay: -4s;
+        }
+
+        .ambient-decor .motif:nth-child(11) {
+            top: 9%;
+            right: 45%;
+            font-size: 17px;
+            animation-delay: -9s;
+        }
+
+        .ambient-decor .motif:nth-child(12) {
+            bottom: 27%;
+            left: 46%;
+            font-size: 30px;
+            animation-delay: -15s;
+        }
+
+        .ambient-decor .motif:nth-child(13) {
+            top: 39%;
+            right: 3%;
+            font-size: 18px;
+            animation-delay: -3s;
+        }
+
+        .ambient-decor .motif:nth-child(14) {
+            bottom: 11%;
+            right: 35%;
+            font-size: 25px;
+            animation-delay: -12s;
+        }
+
+        .ambient-decor .motif:nth-child(15) {
+            top: 74%;
+            left: 24%;
+            font-size: 17px;
+            animation-delay: -6s;
+        }
+
+        @media(max-width:700px) {
+            .ambient-decor .motif {
+                opacity: .13 !important;
+                font-size: 20px !important;
+            }
+        }
     </style>
 </head>
 
@@ -1470,7 +1717,11 @@
     </section>
     <section class="section" id="journey">
         <div class="ambient-decor" aria-hidden="true"><span class="motif">♡</span><span class="motif">✧</span><span
-                class="motif">❧</span><span class="motif">♡</span><span class="motif">✦</span></div>
+                class="motif">❧</span><span class="motif">♡</span><span class="motif">✦</span><span
+                class="motif">❦</span><span class="motif">♡</span><span class="motif">✧</span><span
+                class="motif">❧</span><span class="motif">✦</span><span class="motif">♡</span><span
+                class="motif">❦</span><span class="motif">✧</span><span class="motif">♡</span><span
+                class="motif">✦</span></div>
         <div class="kicker">01 / THE JOURNEY</div>
         <h2 id="journey-title">Hành trình kỷ niệm</h2>
         <p class="lead" id="journey-desc">Mỗi năm là một chương riêng. Chọn năm để khám phá những hình ảnh và thước phim
@@ -1480,7 +1731,11 @@
     </section>
     <section class="section" id="gallery" style="background:#0b1321">
         <div class="ambient-decor" aria-hidden="true"><span class="motif">♡</span><span class="motif">✧</span><span
-                class="motif">❧</span><span class="motif">♡</span><span class="motif">✦</span></div>
+                class="motif">❧</span><span class="motif">♡</span><span class="motif">✦</span><span
+                class="motif">❦</span><span class="motif">♡</span><span class="motif">✧</span><span
+                class="motif">❧</span><span class="motif">✦</span><span class="motif">♡</span><span
+                class="motif">❦</span><span class="motif">✧</span><span class="motif">♡</span><span
+                class="motif">✦</span></div>
         <div class="kicker">02 / PHOTO STORIES</div>
         <h2 id="gallery-title">Khoảnh khắc đáng nhớ</h2>
         <p class="lead" id="gallery-desc">Những hình ảnh được lưu giữ từ Cloudinary.</p>
