@@ -1824,6 +1824,170 @@
                 font-size: 38px;
             }
         }
+
+        /* 2027 - Three luminous modern themes. Decorations only, no image filters. */
+        body[data-theme="taiwan"] {
+            --gold: #b98229;
+            --muted: #46617b;
+            --ink: #183e60;
+            --surface: #eaf5ff;
+            --accent: #d9a64b;
+            --accent2: #8fc9ee;
+            --border: #d5e7f5;
+        }
+
+        body[data-theme="classic"] {
+            --gold: #b65a80;
+            --muted: #79546d;
+            --ink: #673453;
+            --surface: #fff0f5;
+            --accent: #dd82a6;
+            --accent2: #f4c9b5;
+            --border: #f4d4e1;
+        }
+
+        body[data-theme="vibrant"] {
+            --gold: #158c90;
+            --muted: #426e70;
+            --ink: #155e68;
+            --surface: #e7faf3;
+            --accent: #23b5b1;
+            --accent2: #d4d975;
+            --border: #c4eee2;
+        }
+
+        body[data-theme] {
+            background: var(--surface);
+            color: var(--ink);
+        }
+
+        body[data-theme] .section {
+            background: radial-gradient(ellipse at 12% 12%, #ffffff 0%, transparent 38%),
+                radial-gradient(ellipse at 92% 76%, color-mix(in srgb, var(--accent2) 48%, transparent), transparent 46%),
+                linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--accent2) 34%, white), var(--surface)) !important;
+            color: var(--ink);
+        }
+
+        body[data-theme] #gallery {
+            background: radial-gradient(ellipse at 85% 5%, #ffffffeb, transparent 40%),
+                linear-gradient(150deg, color-mix(in srgb, var(--accent2) 44%, white), var(--surface) 58%, color-mix(in srgb, var(--accent) 14%, white)) !important;
+        }
+
+        body[data-theme] .section h2,
+        body[data-theme] .section .kicker,
+        body[data-theme] .section .lead,
+        body[data-theme] .info h3,
+        body[data-theme] .info p,
+        body[data-theme] .info .eyebrow,
+        body[data-theme] .footer,
+        body[data-theme] .footer #footer-note {
+            color: var(--ink);
+        }
+
+        body[data-theme] .info {
+            background: linear-gradient(130deg, #ffffffec, color-mix(in srgb, var(--surface) 82%, white));
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 38px #334c6518, inset 0 1px #fff;
+            backdrop-filter: blur(14px);
+        }
+
+        body[data-theme] .year:not(.active),
+        body[data-theme] .video-choice {
+            background: #ffffffc9;
+            border: 1px solid var(--border);
+            color: var(--ink);
+            box-shadow: 0 5px 16px #334c6510;
+        }
+
+        body[data-theme] .year.active,
+        body[data-theme] .video-choice.active,
+        body[data-theme] .btn:not(.secondary) {
+            background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 56%, white));
+            color: #142639;
+            border-color: transparent;
+        }
+
+        body[data-theme] .footer {
+            background: linear-gradient(120deg, var(--surface), #fff);
+            border-top: 1px solid var(--border);
+        }
+
+        body[data-theme] .hero-bg,
+        body[data-theme] .feature img,
+        body[data-theme] .tile img,
+        body[data-theme] .modal img,
+        body[data-theme] video {
+            filter: none !important;
+            mix-blend-mode: normal !important;
+        }
+
+        body[data-theme] .hero {
+            background-color: #14283b;
+        }
+
+        body[data-theme] .ambient-decor .motif {
+            opacity: .30;
+            filter: none;
+            text-shadow: 0 3px 16px #ffffffbb;
+        }
+
+        body[data-theme] .ambient-decor .motif:nth-child(4n+1) {
+            color: var(--accent);
+        }
+
+        body[data-theme] .ambient-decor .motif:nth-child(4n+2) {
+            color: var(--gold);
+        }
+
+        body[data-theme] .ambient-decor .motif:nth-child(4n+3) {
+            color: #8dbea5;
+        }
+
+        body[data-theme] .ambient-decor .motif:nth-child(4n) {
+            color: var(--ink);
+        }
+
+        body[data-theme="classic"] .ambient-decor .motif:nth-child(4n+3) {
+            color: #db9aab;
+        }
+
+        body[data-theme="vibrant"] .ambient-decor .motif:nth-child(4n+3) {
+            color: #8fae55;
+        }
+
+        body[data-theme] .section .kicker {
+            letter-spacing: .2em;
+        }
+
+        body[data-theme] .section h2 {
+            text-shadow: 0 2px 14px #ffffff7c;
+        }
+
+        body[data-theme] .feature {
+            box-shadow: 0 22px 45px #334c652b;
+        }
+
+        body[data-theme] .tile {
+            box-shadow: 0 9px 26px #334c6526;
+        }
+
+        body[data-theme] header {
+            background: linear-gradient(#12263ed9, #12263e2a);
+        }
+
+        @media(max-width:800px) {
+            body[data-theme] .hero {
+                background: #101e31;
+            }
+
+            body[data-theme] .hero::after {
+                background: linear-gradient(to bottom, transparent, rgba(10, 20, 34, .86) 32%, #101e31 57%, #101e31);
+            }
+
+            body[data-theme] .ambient-decor .motif {
+                opacity: .17 !important;
+            }
+        }
     </style>
 </head>
 
@@ -1832,9 +1996,9 @@
         <div class="brand">RODY CHIU<span>BIRTHDAY MEMORIES</span></div>
         <nav class="nav"><a href="#journey" data-i="journey">The Journey</a><a href="#gallery"
                 data-i="gallery">Gallery</a><select id="theme" aria-label="Theme">
-                <option value="taiwan">台灣風格</option>
-                <option value="classic">經典典雅</option>
-                <option value="vibrant">活力歡慶</option>
+                <option value="taiwan">Elegant Bright · 藍金</option>
+                <option value="classic">Modern Pastel · 玫瑰</option>
+                <option value="vibrant">Fresh & Vibrant · 薄荷</option>
             </select><select id="lang" aria-label="Language">
                 <option value="tw">繁體中文（台灣）</option>
                 <option value="vi">Tiếng Việt</option>
